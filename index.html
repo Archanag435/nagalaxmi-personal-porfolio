@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boddu Nagalaxmi | Portfolio</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #8064c9;
+    --secondary: #eee8ff;
+    --background: #fff;
+    --text: #29243a;
+    --card: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    transition: 0.3s;
+}
+
+section { scroll-margin-top: 75px; }
+
+/* Navbar */
+.navbar {
+    background: var(--background);
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+}
+
+.navbar-brand {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.nav-link {
+    color: var(--text);
+    margin: 0 7px;
+    font-weight: 500;
+}
+
+.nav-link:hover { color: var(--primary); }
+
+.theme-btn {
+    border: none;
+    background: var(--secondary);
+    border-radius: 50%;
+    padding: 8px 11px;
+    cursor: pointer;
+}
+
+/* Hero */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(120deg,#eee8ff,#faf8ff);
+    padding: 120px 0 70px;
+}
+
+.hero-content { max-width: 750px; }
+
+.welcome {
+    color: var(--primary);
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    font-size: clamp(40px,7vw,65px);
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+.hero h1 span { color: var(--primary); }
+
+.hero h3 { margin-bottom: 20px; }
+
+.hero p {
+    line-height: 1.8;
+    font-size: 17px;
+    max-width: 650px;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    margin: 10px 8px 0 0;
+}
+
+.primary-btn:hover {
+    background: #6247ad;
+    color: white;
+}
+
+.outline-btn {
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    padding: 10px 25px;
+    border-radius: 25px;
+    margin-top: 10px;
+}
+
+.outline-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* Sections */
+.section { padding: 85px 0; }
+
+.alternate { background: var(--secondary); }
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 45px;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: var(--primary);
+    margin: 12px auto;
+    border-radius: 5px;
+}
+
+/* About and Contact */
+.about-box, .info-card, .contact-box {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.07);
+    line-height: 1.8;
+}
+
+/* Education */
+.education-table {
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.education-table th {
+    background: var(--primary);
+    color: white;
+    padding: 17px;
+}
+
+.education-table td {
+    padding: 17px;
+    color: var(--text);
+    background: var(--card);
+}
+
+/* Skills */
+.skill-card {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    height: 100%;
+    box-shadow: 0 5px 20px rgba(0,0,0,.07);
+    transition: .3s;
+}
+
+.skill-card:hover, .project-card:hover {
+    transform: translateY(-7px);
+}
+
+.skill-card h4 {
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.skill-card p {
+    background: var(--secondary);
+    padding: 8px;
+    border-radius: 20px;
+    margin: 10px 0;
+}
+
+/* Projects */
+.filter-btn {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    background: transparent;
+    padding: 8px 20px;
+    border-radius: 20px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.project-card {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 15px;
+    height: 100%;
+    box-shadow: 0 5px 20px rgba(0,0,0,.07);
+    transition: .3s;
+}
+
+.project-card h4 {
+    color: var(--primary);
+    margin-bottom: 18px;
+}
+
+.tag {
+    display: inline-block;
+    background: var(--secondary);
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 15px;
+    margin: 5px;
+}
+
+/* Internship and certificates */
+.date {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.certificate-card {
+    padding: 25px;
+    border-radius: 12px;
+    background: var(--card);
+    text-align: center;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(0,0,0,.06);
+}
+
+/* Contact */
+.contact-box {
+    max-width: 750px;
+    margin: auto;
+}
+
+.contact-box a { color: var(--primary); }
+
+form { margin-top: 25px; }
+
+form input, form textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--text);
+}
+
+#formMessage {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* Footer */
+footer {
+    background: #29243a;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+/* Dark mode */
+body.dark {
+    --background: #171522;
+    --text: #f5f2ff;
+    --card: #252235;
+    --secondary: #302a43;
+}
+
+body.dark .hero {
+    background: linear-gradient(120deg,#252039,#171522);
+}
+
+body.dark .navbar-toggler { background: #eee8ff; }
+
+/* Responsive */
+@media(max-width:768px) {
+    .hero {
+        text-align: center;
+        min-height: 90vh;
+    }
+
+    .hero-content { margin: auto; }
+
+    .section { padding: 65px 0; }
+
+    .section-title { font-size: 30px; }
+
+    .navbar-nav {
+        padding: 15px 0;
+        align-items: flex-start !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg fixed-top">
+<div class="container">
+<a class="navbar-brand" href="#home">Nagalaxmi.</a>
+
+<button class="navbar-toggler" type="button"
+data-bs-toggle="collapse" data-bs-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ms-auto align-items-center">
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+<li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+<li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+<li class="nav-item"><a class="nav-link" href="#internship">Internship</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+<li class="nav-item">
+<button id="themeToggle" class="theme-btn">🌙</button>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="hero">
+<div class="container">
+<div class="hero-content">
+<p class="welcome">HELLO, I AM</p>
+<h1>Boddu <span>Nagalaxmi</span></h1>
+<h3>Computer Science Engineering Student</h3>
+<p>
+Passionate about technology, programming and problem solving.
+I enjoy learning new technologies and developing my technical skills.
+</p>
+<a href="#projects" class="btn primary-btn">View Projects</a>
+<a href="#contact" class="btn outline-btn">Contact Me</a>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+<div class="container">
+<h2 class="section-title">About Me</h2>
+<div class="about-box">
+<h3>Who I Am</h3>
+<p>
+I am Boddu Nagalaxmi, currently pursuing a Bachelor's degree
+in Computer Science and Engineering at Stanley College of
+Engineering & Technology for Women, Hyderabad.
+</p>
+<p>
+I am enthusiastic about solving problems, learning new
+technologies and improving my programming skills.
+My interests include Python programming, databases,
+networking and web development.
+</p>
+<p><strong>Location:</strong> Hyderabad, Telangana</p>
+</div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="section alternate">
+<div class="container">
+<h2 class="section-title">Education</h2>
+<div class="table-responsive">
+<table class="table education-table">
+<thead>
+<tr>
+<th>Qualification</th>
+<th>Institution</th>
+<th>Year</th>
+<th>Performance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bachelor's Degree - CSE</td>
+<td>Stanley College of Engineering & Technology for Women</td>
+<td>Pursuing</td>
+<td>CGPA: 8.02</td>
+</tr>
+<tr>
+<td>Intermediate - MPC</td>
+<td>Narayana Junior College</td>
+<td>2021–2023</td>
+<td>8.4 (as listed)</td>
+</tr>
+<tr>
+<td>SSC</td>
+<td>Spark High School</td>
+<td>—</td>
+<td>GPA: 10</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+<div class="container">
+<h2 class="section-title">My Skills</h2>
+
+<div class="row g-4">
+<div class="col-md-4">
+<div class="skill-card">
+<h4>Technical Skills</h4>
+<p>Python</p>
+<p>SQL</p>
+<p>HTML</p>
+<p>Linux Commands</p>
+<p>Networking Fundamentals</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="skill-card">
+<h4>Professional Skills</h4>
+<p>Communication</p>
+<p>Leadership</p>
+<p>Teamwork</p>
+<p>Time Management</p>
+<p>Problem Solving</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="skill-card">
+<h4>Areas of Interest</h4>
+<p>Web Development</p>
+<p>Database Management</p>
+<p>Computer Networking</p>
+<p>Programming</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section alternate">
+<div class="container">
+<h2 class="section-title">My Projects</h2>
+
+<div class="text-center mb-4">
+<button class="filter-btn active" data-filter="all">All</button>
+<button class="filter-btn" data-filter="network">Networking</button>
+</div>
+
+<div class="row justify-content-center">
+<div class="col-md-6 project-item" data-category="network">
+<div class="project-card">
+<h4>Networking Simulation with Packet Tracer</h4>
+<p>
+Developed a computer network simulation using Cisco Packet Tracer.
+Configured network devices, IP addressing, routing and switching.
+</p>
+<p>
+Tested network connectivity, analyzed performance and
+troubleshot network communication issues.
+</p>
+<span class="tag">Networking</span>
+<span class="tag">Packet Tracer</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- INTERNSHIP -->
+<section id="internship" class="section">
+<div class="container">
+<h2 class="section-title">Internship Experience</h2>
+
+<div class="info-card">
+<h3>TechnoHacks</h3>
+<h5>Networking & Linux Internship</h5>
+<p class="date">May 2025 – June 2025</p>
+<ul>
+<li>Learned networking fundamentals and protocols such as TCP/IP and DNS.</li>
+<li>Practiced Linux commands such as ls, cd, ping and ifconfig.</li>
+<li>Worked on file management and basic system administration.</li>
+<li>Performed network testing using command-line tools.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="section alternate">
+<div class="container">
+<h2 class="section-title">Certifications</h2>
+
+<div class="row g-3">
+<div class="col-md-6">
+<div class="certificate-card">Python Programming</div>
+</div>
+
+<div class="col-md-6">
+<div class="certificate-card">Database Management System</div>
+</div>
+
+<div class="col-md-6">
+<div class="certificate-card">Problem Solving with C – Talentio</div>
+</div>
+
+<div class="col-md-6">
+<div class="certificate-card">Data Structures and Algorithms – HackerRank</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ACTIVITIES -->
+<section id="activities" class="section">
+<div class="container">
+<h2 class="section-title">Activities</h2>
+<div class="info-card">
+<ul>
+<li>Participated in a Bootcamp on Internet of Things (IoT).</li>
+<li>Participated in Workshop-Expo (2K24).</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section alternate">
+<div class="container">
+<h2 class="section-title">Contact Me</h2>
+
+<div class="contact-box">
+<p><strong>Name:</strong> Boddu Nagalaxmi</p>
+<p><strong>Email:</strong>
+<a href="mailto:nnagalaxmi785@gmail.com">nnagalaxmi785@gmail.com</a>
+</p>
+<p><strong>Phone:</strong> 9949240128</p>
+<p><strong>Location:</strong> Hyderabad, Telangana</p>
+
+<form id="contactForm">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="email" id="email" placeholder="Your Email" required>
+<textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+
+<button type="submit" class="btn primary-btn">Send Message</button>
+<p id="formMessage"></p>
+</form>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 Boddu Nagalaxmi | Personal Portfolio</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Dark and Light Theme
+const themeToggle = document.getElementById("themeToggle");
+
+themeToggle.addEventListener("click", function() {
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+        themeToggle.textContent = "☀️";
+    } else {
+        themeToggle.textContent = "🌙";
+    }
+});
+
+// Project Filtering
+const filterButtons = document.querySelectorAll(".filter-btn");
+const projects = document.querySelectorAll(".project-item");
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", function() {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        this.classList.add("active");
+
+        const filterValue = this.getAttribute("data-filter");
+
+        projects.forEach(project => {
+            const category = project.getAttribute("data-category");
+
+            if (filterValue === "all" || filterValue === category) {
+                project.style.display = "block";
+            } else {
+                project.style.display = "none";
+            }
+        });
+    });
+});
+
+// Contact Form Validation
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+
+contactForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !message) {
+        formMessage.textContent = "Please fill in all fields.";
+        formMessage.style.color = "red";
+        return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        formMessage.textContent = "Please enter a valid email address.";
+        formMessage.style.color = "red";
+        return;
+    }
+
+    formMessage.textContent = "Opening your email application...";
+    formMessage.style.color = "green";
+
+    const subject = encodeURIComponent("Portfolio Contact Message");
+    const body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\nMessage: " + message
+    );
+
+    window.location.href =
+        "mailto:nnagalaxmi785@gmail.com?subject=" +
+        subject + "&body=" + body;
+});
+</script>
+
+</body>
+</html>
